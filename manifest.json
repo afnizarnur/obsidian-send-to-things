@@ -1,8 +1,8 @@
 {
   "id": "send-to-things",
   "name": "Send to Things",
-  "version": "1.0.0",
-  "minAppVersion": "1.4.0",
+  "version": "1.0.1",
+  "minAppVersion": "1.15.1",
   "description": "Send the open to-dos in the current note (or the selection) to Things 3, each with a link back to the note.",
   "author": "Afnizar Nur Ghifari",
   "isDesktopOnly": false

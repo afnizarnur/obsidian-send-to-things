@@ -1,8 +1,25 @@
-# Send to Things
+<div align="center">
+  <img src=".github/icon.svg" width="90" alt="">
+  <h1>Send to Things</h1>
+  <p>Send the open to-dos in an Obsidian note to Things 3 in one click.</p>
+  <p><a href="https://github.com/afnizarnur/obsidian-send-to-things/releases/latest">Latest release</a> · <a href="https://culturedcode.com/things/">Things 3</a></p>
+</div>
 
-An Obsidian plugin that sends the open to-dos in a note to [Things 3](https://culturedcode.com/things/) in one click.
+## Install
 
-Write to-dos as you normally would, then send them:
+With [BRAT](https://github.com/TfTHacker/obsidian42-brat), add this beta plugin, then turn on *Send to Things* in Settings → Community plugins:
+
+```text
+afnizarnur/obsidian-send-to-things
+```
+
+**By hand:** download `main.js` and `manifest.json` from the [latest release](https://github.com/afnizarnur/obsidian-send-to-things/releases/latest) into `<vault>/.obsidian/plugins/send-to-things/`.
+
+It needs Things 3 on the same device: Mac, iPhone or iPad.
+
+## Use
+
+Write to-dos the way you normally would, then press the send icon at the top right of the note.
 
 ```markdown
 - [ ] Share the prototype with the content team 2026-12-08
@@ -17,36 +34,29 @@ That sends two to-dos to your Things Inbox:
 - **Share the prototype with the content team 2026-12-08**, with a deadline of 8 December 2026
 - **Prepare the workshop**, with a checklist: *Book the room* and *Draft the agenda* (already ticked)
 
-Each to-do carries a link back to the note in its Notes, so you can jump from Things to where it came from.
+Each one links back to the note it came from.
 
-## Sending
-
-- **Note header:** the send icon at the top right of every note.
-- **Right-click** in the editor: *Send to-dos to Things*.
-- **Command palette:** *Send open to-dos to Things*. Give it a hotkey in Settings → Hotkeys.
-- **Ribbon:** the send icon, when the ribbon is shown.
-
-With nothing selected it sends every open to-do in the note; select some lines to send only those.
+You can also right-click in the editor, use the ribbon icon, or run *Send open to-dos to Things* from the command palette and give it a hotkey. Select some lines first to send only those.
 
 ## Rules
 
-- Only open to-dos (`- [ ]`) are sent; ticked ones (`- [x]`) and plain bullets are skipped.
-- A to-do indented under an open to-do becomes a checklist item of it; ticked ones arrive ticked. Things checklists are one level deep, so deeper levels join the same checklist.
+- Only open to-dos (`- [ ]`) are sent. Ticked ones (`- [x]`) and plain bullets are skipped.
+- A to-do indented under an open to-do becomes a checklist item, and ticked ones arrive ticked. Things checklists are one level deep, so deeper levels join the same checklist.
 - A to-do indented under a ticked to-do or a plain bullet is sent on its own.
-- A date written as `YYYY-MM-DD` in a to-do becomes its deadline.
-- Wiki links and markdown links are turned into their plain text.
-- The note is never changed. Sending twice creates the to-dos twice.
+- A date written as `YYYY-MM-DD` becomes the deadline.
+- Wiki links and Markdown links turn into plain text.
+- The note never changes. Sending twice creates the to-dos twice.
 
-## How it works
+## Develop
 
-It builds a [Things URL scheme](https://culturedcode.com/things/support/articles/2803573/) `things:///json` link and opens it. No network requests, no dependencies, no settings. It needs Things 3 on the same device (macOS, iOS or iPadOS).
+Clone the repo and copy the plugin into a vault:
 
-## Install
+```bash
+./install.sh "/path/to/vault"
+```
 
-**With [BRAT](https://github.com/TfTHacker/obsidian42-brat):** add the beta plugin `afnizarnur/obsidian-send-to-things`.
-
-**By hand:** download `main.js` and `manifest.json` from the [latest release](https://github.com/afnizarnur/obsidian-send-to-things/releases/latest) into `<vault>/.obsidian/plugins/send-to-things/`, or clone this repo and run `./install.sh "/path/to/vault"`. Then enable *Send to Things* in Settings → Community plugins.
+The plugin builds a [Things link](https://culturedcode.com/things/support/articles/2803573/) (`things:///json`) and opens it. It makes no network requests and has no dependencies or settings.
 
 ## License
 
-MIT
+[MIT](LICENSE) © [Afnizar Nur Ghifari](https://afnizarnur.com)
